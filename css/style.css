@@ -1,0 +1,192 @@
+/* =====================================================
+   STYLE.CSS - Anggrek Bondowoso
+   ===================================================== */
+
+/* ========== 1. VARIABEL & RESET ========== */
+:root{
+  --purple:#7E63A8;
+  --green:#2C3E36;
+  --lav:#F1EEF8;
+  --text:#1b1b1b;
+  --red:#d00000;
+  --shadow:0 8px 24px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Libre Baskerville',Georgia,serif;color:var(--text);background:#fff;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:min(1100px,92%);margin-inline:auto}
+.section-title{text-align:center;color:var(--purple);font-size:1.4rem;margin-bottom:1.5rem}
+.section-title::after{content:"";display:block;width:150px;height:2px;background:var(--text);margin:.4rem auto 0}
+.page-title{text-align:center;font-size:1.6rem;margin:2.5rem 0 2rem}
+
+/* ========== 2. NAVBAR ========== */
+.navbar{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0}
+.navbar .logo img{height:44px;width:auto}
+.nav-links{display:flex;align-items:center;gap:1.4rem;font-size:.95rem}
+.nav-links a{padding:.35rem 1rem;border-radius:999px;transition:.2s}
+.nav-links a:hover{color:var(--purple)}
+.nav-links a.active{background:var(--green);color:#fff}
+.nav-links a.cta{font-weight:700}
+.burger{display:none;background:none;border:0;font-size:1.8rem;cursor:pointer}
+
+/* ========== 3. BERANDA: HERO & FITUR ========== */
+.hero{position:relative;background:var(--purple);color:#fff;overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1fr;align-items:center;min-height:380px}
+.hero .container > div{max-width:50%}
+.hero h1{font-style:italic;font-size:2.2rem;margin-bottom:1rem}
+.hero p{font-size:1rem;max-width:540px}
+.hero img{position:absolute;right:0;top:0;bottom:0;height:100%;width:50%;max-width:none;object-fit:cover;object-position:right center}
+.features{display:grid;grid-template-columns:repeat(3,1fr);width:min(960px,92%);margin:-50px auto 0;position:relative;z-index:3;box-shadow:var(--shadow)}
+.features div{padding:2rem 1rem;text-align:center;font-weight:700;letter-spacing:.03em;background:var(--green);color:#fff}
+.features div:nth-child(2){background:var(--lav);color:var(--text)}
+/* ========== 4. PRODUK KAMI / CAROUSEL ========== */
+.produk-kami{padding:4rem 0 3rem}
+.carousel{position:relative;display:flex;align-items:center;gap:.5rem}
+.carousel button{background:none;border:0;font-size:2rem;cursor:pointer;color:#888;flex:none}
+.carousel button:hover{color:var(--text)}
+.track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem .5rem 1.5rem;scrollbar-width:none;flex:1}
+.track::-webkit-scrollbar{display:none}
+.p-card{flex:0 0 190px;scroll-snap-align:start;text-align:center;font-weight:700}
+.p-card .img{width:190px;height:260px;background:var(--lav);box-shadow:var(--shadow);display:grid;place-items:center;margin-bottom:.6rem;overflow:hidden}
+.p-card:nth-child(even) .img{background:var(--green)}
+.p-card img{width:100%;height:100%;object-fit:contain;padding:10px}
+
+/* ========== 5. BERANDA: ABOUT SINGKAT (FULL WIDTH) ========== */
+.about{padding:3rem 0}
+.about-wrap{position:relative;display:grid;grid-template-columns:1fr;width:min(1000px,90%);margin-inline:auto;padding:20px 0 16px;overflow:hidden}
+.about-wrap::before{content:"";position:absolute;left:0;top:0;bottom:16px;width:48%;background:var(--green)}
+.about-photo{grid-area:1/1;position:relative;z-index:2;width:48%;margin-left:3%;align-self:start}
+.about-photo img{display:block;width:100%;height:clamp(440px,32vw,580px);object-fit:cover;object-position:center}
+.about-box{grid-area:1/1;position:relative;z-index:1;align-self:end;margin-left:20%;margin-bottom:-16px;min-height:320px;padding:2rem 2rem 2rem 35%;background:var(--purple);color:#fff;font-size:.92rem;text-align:justify;display:flex;flex-direction:column;justify-content:center}
+.about-box p+p{margin-top:1rem}
+
+/* ========== 6. BERANDA: FAQ ========== */
+.faq{padding:3rem 0 4rem}
+.faq-box{background:var(--purple);border-radius:16px;padding:1.5rem;max-width:960px;margin:auto}
+.faq-search{position:relative;margin-bottom:1rem}
+.faq-search input{width:100%;padding:.7rem 3rem .7rem 1rem;border-radius:999px;border:0;font:inherit;font-size:.9rem}
+.faq-search span{position:absolute;right:1rem;top:50%;transform:translateY(-50%)}
+.faq details{background:#fff;border-radius:999px;margin-bottom:.8rem;padding:.7rem 1.2rem;font-size:.85rem}
+.faq details[open]{border-radius:18px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"⌄";font-size:1.1rem}
+.faq details p{margin-top:.6rem;color:#444}
+
+/* ========== 7. FOOTER & TOMBOL WHATSAPP ========== */
+.footer{background:var(--green);color:#fff;padding:2.5rem 0 1rem;font-size:.8rem;font-family:'Inter',Arial,sans-serif}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.4fr 1.2fr;gap:2rem}
+.footer img{height:48px;width:auto;margin-bottom:1rem}
+.footer h4{font-size:.75rem;letter-spacing:.05em;margin-bottom:.8rem;font-weight:500}
+.footer li{margin-bottom:.5rem}
+.footer a:hover{text-decoration:underline}
+.copy{border-top:1px solid rgba(255,255,255,.6);margin-top:2rem;padding-top:1rem}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:var(--shadow)}
+.wa svg{width:32px;height:32px;fill:#fff}
+
+/* ========== 8. KATALOG ========== */
+.katalog-wrap{padding-bottom:4rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-bottom:2rem}
+.card{display:block}
+.card .img{position:relative;background:#fff;border-radius:14px;box-shadow:var(--shadow);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.card .img img{max-height:88%;object-fit:contain}
+.card .img em{position:absolute;right:1rem;bottom:.8rem;font-style:normal;font-weight:700;font-size:.85rem}
+.card .meta{display:flex;justify-content:space-between;margin-top:.6rem;font-size:.9rem;font-weight:700}
+.card .price{font-size:.9rem;font-weight:700}
+.card.habis .img img{filter:grayscale(1)}
+.ok{color:#2c4a5a}
+.no{color:var(--red)}
+.sub-title{font-size:1.5rem;margin:1.5rem 0 1rem}
+
+/* ========== 9. DETAIL PRODUK ========== */
+.detail{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:center;margin-bottom:3rem}
+.detail .img{background:#fff;box-shadow:var(--shadow);aspect-ratio:1/1;display:grid;place-items:center}
+.detail .img img{max-height:90%;object-fit:contain}
+.detail h2{text-align:center;font-size:1.8rem;margin-bottom:1rem}
+.detail dl{font-size:1.15rem;line-height:1.9}
+.rekom{padding-bottom:4rem}
+.rekom .p-card .img{background:#fff}
+
+/* ========== 10. PERAWATAN ========== */
+.care{padding:3rem 0 5rem;display:grid;gap:2.5rem}
+.care-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.care-box{background:var(--purple);color:#fff;aspect-ratio:1.15/1;box-shadow:var(--shadow);display:grid;place-items:center;padding:1.5rem;text-align:center;position:relative}
+.care-box img{width:325px;height:325px;max-width:100%;margin:auto;object-fit:contain}
+.care-box h3{margin-bottom:.5rem}
+.care h3.label{font-size:1.2rem;border-bottom:2px solid var(--green);display:inline-block;padding-bottom:.4rem;color:var(--green)}
+.slider-text{font-size:1.3rem;padding:0 2.5rem}
+.slider-nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+.slider-nav.prev{left:.8rem}
+.slider-nav.next{right:.8rem}
+.dots{position:absolute;bottom:1.2rem;left:0;right:0;display:flex;justify-content:center;gap:.4rem}
+.dots i{width:9px;height:9px;border-radius:50%;border:2px solid #222;background:#fff}
+.dots i.on{background:#222}
+
+/* ========== 11. TENTANG ========== */
+.t-head{background:var(--purple);color:#fff;text-align:center;padding:2rem 0 5.5rem}
+.t-head h1{font-size:1.6rem}
+.t-card{background:#fff;box-shadow:var(--shadow);margin-top:-3.5rem;display:grid;grid-template-columns:440px 1fr;gap:2rem;align-items:center;padding:2rem;position:relative}
+.t-card img{border-radius:18px;width:440px;height:260px;max-width:100%;object-fit:cover}
+.t-card h2{font-size:1.2rem;border-bottom:2px solid var(--purple);display:inline-block;margin-bottom:.8rem;padding-bottom:.3rem}
+.t-card p{font-size:.85rem}
+.t-card h3{margin-top:1.2rem;border-bottom:2px solid var(--purple);display:inline-block}
+.jam{display:grid;grid-template-columns:auto 1fr;gap:.2rem 2.5rem;margin-top:.8rem;font-size:.9rem}
+.jam b{color:var(--purple);font-weight:400}
+.t-body{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:center;padding:2.5rem 0 3rem;text-align:justify}
+.t-body p+p{margin-top:1.4rem}
+.t-body img{height:420px;width:auto;max-width:100%;margin:auto;object-fit:contain}
+
+/* ========== 12. HUBUNGI KAMI ========== */
+.kontak{padding-bottom:3rem}
+.kontak h1{color:var(--purple);text-align:center;font-size:1.6rem;margin:2rem 0 1rem}
+.kontak .quote{text-align:center;max-width:520px;margin:0 auto 2rem}
+.k-item{display:flex;align-items:center;gap:2rem;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:.9rem 2rem;margin:0 auto 1rem;max-width:760px}
+.k-item .ic{font-size:1.8rem;width:50px;text-align:center}
+.k-item small{display:block;font-weight:700;font-size:1rem}
+.k-item span.v{color:var(--purple)}
+.map{max-width:760px;margin:2rem auto 1.2rem;box-shadow:var(--shadow)}
+.map img{width:760px;height:260px;max-width:100%;object-fit:cover}
+.btn-map{display:block;width:max-content;margin:auto;background:var(--green);color:#fff;padding:.7rem 1.6rem;border-radius:12px;font-weight:700;text-transform:uppercase}
+
+/* ========== 13. RESPONSIVE ========== */
+@media(max-width:900px){
+  .hero .container{text-align:center;padding-top:2rem;min-height:0}
+  .hero .container > div{max-width:none}
+  .hero p{margin:auto}
+  .hero img{position:static;display:block;width:100%;height:280px}
+  .detail,.care-row,.t-card,.t-body{grid-template-columns:1fr}
+  .about-wrap::before{width:100%;bottom:auto;height:60%}
+  .about-photo{grid-area:auto;width:94%;margin:0 auto}
+  .about-photo img{height:280px}
+  .about-box{grid-area:auto;margin:-20px 0 0 0;min-height:0;padding:2.5rem 1.5rem 2rem;align-self:auto}
+  .t-card img{width:100%}
+  .t-body img{height:320px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .burger{display:block}
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1rem 0;gap:.4rem;display:none;box-shadow:0 8px 12px rgba(0,0,0,.1)}
+  .nav-links.open{display:flex}
+  .features{grid-template-columns:1fr;margin-top:-30px}
+  .features div{padding:1.2rem}
+  .hero h1{font-size:1.7rem}
+  .k-item{gap:1rem;padding:.8rem 1rem}
+  .jam{gap:.2rem 1.2rem}
+}
+@media(max-width:480px){
+  .hero img{height:220px}
+  .about-img img{height:240px}
+  .t-card img{height:200px}
+  .care-box img{width:220px;height:220px}
+  .map img{height:180px}
+  .p-card{flex-basis:160px}
+  .p-card .img{width:160px;height:220px}
+  .grid{gap:1rem}
+  .card .meta{font-size:.75rem}
+  .card .img em{font-size:.7rem}
+  .footer-grid{grid-template-columns:1fr}
+}
